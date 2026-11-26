@@ -4,6 +4,10 @@
 
 A Saturday Morning Cartoon Thanksgiving parody action brawler-shooter built with **Bun**, **TypeScript**, **HTML5 Retina Canvas 2D**, **Procedural Web Audio**, **SQLite**, and **WebSockets** — featuring original hand-drawn ink & gouache cartoon key art and 60fps cel-animated rebel turkeys!
 
+**[Play Turkey Time online](https://turkey-time-bryanrice.replit.app)** · [Replit project](https://replit.com/@BryanRice/TurkeyTime)
+
+To play with friends, select **ONLINE MULTIPLAYER → CREATE ROOM → COPY INVITE LINK**. Up to four players can join; everyone should enter the room before the host launches the match.
+
 ---
 
 ## 🚀 Quick Start (Mac / Chrome)
