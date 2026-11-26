@@ -1,0 +1,15 @@
+entrypoint = "src/server/index.ts"
+modules = ["bun-1.3"]
+run = "bun run start"
+
+[env]
+PORT = "3000"
+
+[deployment]
+deploymentTarget = "vm"
+build = ["sh", "-c", "bun install --frozen-lockfile && bun run build"]
+run = ["bun", "run", "src/server/index.ts"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80

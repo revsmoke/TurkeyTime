@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TURKEY TIME! — Saturday Morning Cartoon Action</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F4A236' stroke='%231A100C' stroke-width='4'/%3E%3Ccircle cx='32' cy='38' r='16' fill='%236B3A24' stroke='%231A100C' stroke-width='3'/%3E%3Ccircle cx='32' cy='24' r='10' fill='%237C4527' stroke='%231A100C' stroke-width='3'/%3E%3Cpolygon points='28,25 36,25 32,33' fill='%23FFE87C' stroke='%231A100C' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="tv-room">
+      <section class="tv-bezel" aria-label="Turkey Time Broadcast Stage">
+        <div class="stage-shell" id="stage-shell">
+          <canvas
+            id="game-canvas"
+            width="1280"
+            height="720"
+            aria-label="Turkey Time playable cartoon canvas"
+          ></canvas>
+
+          <div class="tv-toolbar" id="tv-toolbar" role="toolbar" aria-label="Broadcast Controls">
+            <div class="tv-pill status-pill" id="server-status" aria-live="polite">
+              <span class="status-dot" id="health-dot"></span>
+              <span id="health-text">TUNING...</span>
+            </div>
+            <button type="button" class="tv-pill tv-btn" id="btn-sound" title="Toggle Sound (M)">
+              SOUND: ON (M)
+            </button>
+            <button type="button" class="tv-pill tv-btn" id="btn-tvfx" title="Toggle TV FX (T)">
+              TV FX: ON (T)
+            </button>
+            <button type="button" class="tv-pill tv-btn" id="btn-pause" title="Pause (Esc)">
+              PAUSE (ESC)
+            </button>
+          </div>
+
+          <div id="ui-overlay" class="ui-overlay">
+            <div id="screen-layer" class="screen-layer"></div>
+            <div id="modal-layer" class="modal-layer hidden"></div>
+            <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/dist/client.js"></script>
+  </body>
+</html>

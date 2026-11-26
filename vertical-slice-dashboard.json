@@ -1,0 +1,171 @@
+{
+  "projectName": "TURKEY TIME",
+  "passes": [
+    {
+      "name": "Pass 0: Walking Skeleton",
+      "note": "Bun server, SQLite WAL leaderboard, WS ping/pong, shared 60Hz engine, and hand-inked DPR Canvas turkey with live DB scores."
+    },
+    {
+      "name": "Pass 1: Single-Player Action Core",
+      "note": "Playable Turkey Rebel Squad, combat physics, Thanksgiving enemy waves, 3 Acts + Chef Boss, hybrid art, and Web Audio cartoon swing + Foley."
+    },
+    {
+      "name": "Pass 2: Local 2P & Online Multiplayer",
+      "note": "Shared-keyboard Local 2P Co-op with revive ring, 4-letter WS room codes, 60Hz server sim + 20Hz snapshot sync, and LAN share URL."
+    },
+    {
+      "name": "Pass 3: Saturday Morning Polish",
+      "note": "Broadcast intro & episode title cards, witty Chef Boss banter overlays, comic controls/lore manual, CRT toggle, and chaos modifiers."
+    }
+  ],
+  "layers": [
+    {
+      "icon": "UI",
+      "name": "Comic Shell & HUD",
+      "tech": "HTML5 / CSS / Comic Chrome"
+    },
+    {
+      "icon": "2D",
+      "name": "Canvas & Web Audio",
+      "tech": "Retina 1280x720 Ink Rig / Synth"
+    },
+    {
+      "icon": "SIM",
+      "name": "Shared Engine",
+      "tech": "Pure TS 60Hz Fixed Timestep"
+    },
+    {
+      "icon": "API",
+      "name": "Bun Server & WS",
+      "tech": "Bun.serve REST + /ws"
+    },
+    {
+      "icon": "DB",
+      "name": "SQLite Persistence",
+      "tech": "bun:sqlite WAL ScoreRepository"
+    },
+    {
+      "icon": "QA",
+      "name": "Tests & Browser QA",
+      "tech": "bun test / Playwright CLI"
+    }
+  ],
+  "tasks": [
+    [
+      {
+        "description": "Responsive 16:9 Espresso retro-TV bezel, comic-chrome CSS tokens, Google Fonts (Bangers/Fredoka/Patrick Hand), live status & leaderboard HUD.",
+        "subtasks": ["Render live SQLite scores and TTV Ch. 11 bug over the 1280x720 stage."]
+      },
+      {
+        "description": "Title screen, mode select, Turkey Rebel Squad character picker, Roast-O-Meter feather hearts, and steaming Gravy Gauge HUD.",
+        "subtasks": ["Hook reactive portrait medallions to player state."]
+      },
+      {
+        "description": "Local 2P dual HUD corners and Online Multiplayer Room Lobby (create/join 4-letter code + one-click LAN URL).",
+        "subtasks": ["Display active players, ready badges, and revive prompts."]
+      },
+      {
+        "description": "TV broadcast intro, episode title cards, Chef Boss comic banter split-panel, comic manual modal, and CRT FX toggle.",
+        "subtasks": ["Verify clean viewport framing and pause/resume flow."]
+      }
+    ],
+    [
+      {
+        "description": "Retina DPR Canvas 2D loop, boiling-line ink helpers (boilJitter, drawContactShadow), procedural dining tabletop, and bouncing Cluck Norris rig.",
+        "subtasks": ["Confirm crisp 2x ink outlines and 8fps line boil."]
+      },
+      {
+        "description": "Hybrid key-art preloader, full articulated Turkey & Enemy rigs, smear frames, comic popups, plus 136 BPM Web Audio swing loop & Foley SFX.",
+        "subtasks": ["Lazy-unlock AudioContext on first user gesture with mute control."]
+      },
+      {
+        "description": "Multi-turkey Y-sorted rendering, snapshot interpolation buffer, downed revive halo, and 2-player visual callouts.",
+        "subtasks": ["Keep 60fps smooth motion across 20Hz WS snapshots."]
+      },
+      {
+        "description": "Toggleable paper-grain/CRT scanline post-pass, iris-out victory/defeat cards, and boss theme tempo shift.",
+        "subtasks": ["Zero console errors across full visual polish pass."]
+      }
+    ],
+    [
+      {
+        "description": "Pure TypeScript types, constants, createInitialState(), and deterministic stepWorld() with movement, bounds clamping, squash/bob, and snood spring.",
+        "subtasks": ["Zero DOM or Bun imports inside src/shared/."]
+      },
+      {
+        "description": "Weapon firing, dash/specials, AABB/circle collisions, enemy AI, 3-Act wave spawner, multi-phase Chef Boss, power-ups, and combo scoring.",
+        "subtasks": ["Emit transient GameEvent[] for audio and comic VFX."]
+      },
+      {
+        "description": "Multi-player entity array, shared-keyboard P1/P2 inputs, downed/revive state machine, and deterministic room snapshots.",
+        "subtasks": ["Run identical stepWorld() locally and on server rooms."]
+      },
+      {
+        "description": "Difficulty presets and unlockable chaos modifiers (Extra Gravy, Turbo Gobble) wired into physics and wave scoring.",
+        "subtasks": ["Persist active chaos modifiers on leaderboard runs."]
+      }
+    ],
+    [
+      {
+        "description": "Single-process Bun.serve serving public/, dist/, dashboard files, /api/health, /api/scores (GET/POST), /api/lan-info, and /ws ping->pong.",
+        "subtasks": ["Support createServer({ port: 0, dbPath: ':memory:' }) for isolated tests."]
+      },
+      {
+        "description": "Serve generated public/assets/art/* key art and persist real single-player run scores with actReached and maxCombo.",
+        "subtasks": ["Return computed leaderboard rank on run completion."]
+      },
+      {
+        "description": "Authoritative RoomManager with 4-letter readable codes, 60Hz sim loop, 20Hz snapshot broadcast, /api/rooms, and idle room GC.",
+        "subtasks": ["Cleanly handle disconnects and host handoff."]
+      },
+      {
+        "description": "Production build hardening, graceful error handling, and LAN/cloudflared wss:// readiness.",
+        "subtasks": ["Verify zero unhandled rejections under reload and disconnect."]
+      }
+    ],
+    [
+      {
+        "description": "ScoreRepository interface + SqliteScoreRepository using bun:sqlite WAL mode, indexed scores table, and 3 funny initial seeds (CLUCK, TINA, BARON).",
+        "subtasks": ["Support mode filtering, DESC sorting, and accurate rank queries."]
+      },
+      {
+        "description": "Persist single-player runs with chaosModifiers JSON and validate high-score submissions.",
+        "subtasks": ["Verify persistence across server restarts."]
+      },
+      {
+        "description": "Store and filter local2p and online co-op team scores on the shared Feast Leaderboard.",
+        "subtasks": ["Query mode-filtered top boards cleanly."]
+      },
+      {
+        "description": "Verify leaderboard reload persistence and chaos-modifier tag display across browser reloads.",
+        "subtasks": ["Ensure zero SQLite lock contention under WAL mode."]
+      }
+    ],
+    [
+      {
+        "description": "TDD Red->Green unit tests for SqliteScoreRepository, shared engine, and Bun HTTP/WS server + Bun.build verification.",
+        "subtasks": ["All 12 Pass 0 unit tests green and dist/client.js built cleanly."]
+      },
+      {
+        "description": "Unit tests for combat, hitboxes, waves, boss phases, scoring + Playwright single-player combat & score submission E2E.",
+        "subtasks": ["Capture screenshots and verify zero console errors."]
+      },
+      {
+        "description": "Unit tests for 2P revive & RoomManager sync + Playwright 2-tab WebSocket multiplayer synchronization check.",
+        "subtasks": ["Confirm two live tabs share room movement and score."]
+      },
+      {
+        "description": "Full Playwright desktop visual, accessibility, audio mute/unmute, pause/resume, and reload persistence audit.",
+        "subtasks": ["Final QA sign-off with zero console/page errors."]
+      }
+    ]
+  ],
+  "statuses": [
+    ["done", "done", "done", "done"],
+    ["done", "done", "done", "done"],
+    ["done", "done", "done", "done"],
+    ["done", "done", "done", "done"],
+    ["done", "done", "done", "done"],
+    ["done", "done", "done", "done"]
+  ]
+}

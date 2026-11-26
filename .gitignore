@@ -1,0 +1,9 @@
+node_modules/
+data/*.sqlite*
+dist/
+.playwright-cli/
+.DS_Store
+.env
+.env.*
+!.env.example
+output/
